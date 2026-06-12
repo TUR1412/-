@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玻璃纸 · 凌晨两点半</title>
+<style>
+  :root{
+    --ink:#e8e6e3;          /* 正文 */
+    --ink-soft:#a7a39d;     /* 弱化 */
+    --ink-faint:#6f6b66;    /* 更弱 */
+    --bg:#080a0d;           /* 死光的底 */
+    --bg-2:#0d1015;
+    --surface:#111419;
+    --amber:#e7a652;        /* 活光：还没熄的窗 */
+    --amber-soft:#caa06a;
+    --blood:#7c2b2b;        /* 暗红：袖口 */
+    --line:rgba(231,166,82,.22);
+    --shadow:rgba(0,0,0,.6);
+    --maxw:720px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #11151b 0%, var(--bg) 55%) fixed,
+      var(--bg);
+    color:var(--ink);
+    font-family:"Songti SC","SimSun","Noto Serif SC",STSong,serif;
+    line-height:2.05;
+    font-size:18px;
+    letter-spacing:.02em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  /* 细微的胶片噪点，给夜色加质感 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* 阅读进度条：一缕活光 */
+  #progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:linear-gradient(90deg,transparent,var(--amber));
+    z-index:50;
+    box-shadow:0 0 12px var(--amber);
+    transition:width .12s linear;
+  }
+
+  .wrap{position:relative;z-index:2}
+
+  /* ───── 封面 ───── */
+  .cover{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;
+    padding:2rem 1.5rem;
+    position:relative;
+  }
+  .cover .glow{
+    position:absolute;
+    width:min(70vw,520px);height:min(70vw,520px);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(231,166,82,.16), transparent 62%);
+    filter:blur(8px);
+    top:32%;left:50%;transform:translate(-50%,-50%);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}
+    50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+  }
+  .cover .eyebrow{
+    position:relative;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:.74rem;letter-spacing:.55em;
+    color:var(--amber-soft);
+    text-transform:uppercase;
+    margin-bottom:2.4rem;
+    text-indent:.55em;
+  }
+  .cover h1{
+    position:relative;
+    font-size:clamp(3.4rem,15vw,6.5rem);
+    font-weight:400;
+    letter-spacing:.32em;
+    text-indent:.32em;
+    color:var(--ink);
+    text-shadow:0 0 36px rgba(231,166,82,.28);
+    line-height:1.15;
+  }
+  .cover .sub{
+    position:relative;
+    margin-top:1.8rem;
+    font-size:.92rem;letter-spacing:.32em;
+    color:var(--ink-soft);
+    text-indent:.32em;
+  }
+  .cover .rule{
+    position:relative;
+    width:1px;height:64px;margin-top:3.2rem;
+    background:linear-gradient(var(--amber),transparent);
+  }
+  .cover .scroll-hint{
+    position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:.7rem;letter-spacing:.4em;color:var(--ink-faint);
+    text-indent:.4em;
+    animation:fade 3s ease-in-out infinite;
+  }
+  @keyframes fade{0%,100%{opacity:.3}50%{opacity:.85}}
+
+  /* ───── 正文容器 ───── */
+  main{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 1.6rem 8rem;
+  }
+
+  .chapter{margin-top:5.5rem}
+
+  /* 段落 */
+  p{
+    margin:1.45rem 0;
+    color:var(--ink);
+  }
+  p.lead::first-letter{
+    font-size:3.1rem;
+    line-height:1;
+    float:left;
+    margin:.08em .14em 0 0;
+    color:var(--amber);
+    text-shadow:0 0 18px rgba(231,166,82,.4);
+  }
+  /* 独白 / 短信 强调行 */
+  p.beat{
+    text-align:center;
+    color:var(--ink-soft);
+    letter-spacing:.08em;
+    margin:2.2rem 0;
+  }
+  .sms{
+    display:block;
+    max-width:24rem;margin:2.4rem auto;
+    padding:1rem 1.4rem;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:1.02rem;letter-spacing:.06em;
+    color:var(--amber);
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:linear-gradient(rgba(231,166,82,.05),transparent);
+    box-shadow:0 0 24px rgba(231,166,82,.06) inset;
+  }
+  .sms::before{
+    content:"未知号码";
+    display:block;
+    font-size:.66rem;letter-spacing:.3em;
+    color:var(--ink-faint);
+    margin-bottom:.55rem;
+    text-indent:.3em;
+  }
+  em.blood{color:#c66;font-style:normal}
+
+  /* ───── 配图 ───── */
+  figure{
+    margin:4.5rem 0;
+    position:relative;
+  }
+  figure img{
+    width:100%;
+    display:block;
+    border-radius:6px;
+    box-shadow:0 24px 60px -20px var(--shadow),0 0 0 1px rgba(255,255,255,.04);
+  }
+  /* 图片上下渐隐，融进夜色 */
+  figure .veil{
+    position:absolute;inset:0;border-radius:6px;pointer-events:none;
+    background:linear-gradient(180deg, var(--bg) 0%, transparent 14%, transparent 84%, var(--bg) 100%);
+  }
+  figcaption{
+    margin-top:1rem;
+    text-align:center;
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:.72rem;letter-spacing:.34em;
+    color:var(--ink-faint);
+    text-indent:.34em;
+  }
+
+  /* 分隔符 */
+  .sep{
+    display:flex;align-items:center;justify-content:center;
+    gap:1rem;margin:4rem 0;color:var(--ink-faint);
+  }
+  .sep::before,.sep::after{
+    content:"";height:1px;width:48px;
+    background:linear-gradient(90deg,transparent,var(--ink-faint),transparent);
+  }
+  .sep span{font-size:.8rem;letter-spacing:.4em}
+
+  /* 滚动进场 */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* 文末 */
+  .end{
+    text-align:center;margin-top:7rem;color:var(--ink-soft);
+  }
+  .end .fin{
+    font-size:.78rem;letter-spacing:.5em;color:var(--amber-soft);
+    text-indent:.5em;margin-bottom:1.2rem;
+  }
+  .end .meta{
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:.72rem;letter-spacing:.18em;color:var(--ink-faint);
+  }
+
+  @media (max-width:560px){
+    body{font-size:16.5px;line-height:1.95}
+    .chapter{margin-top:4rem}
+    figure{margin:3.2rem 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="wrap">
+
+  <!-- 封面 -->
+  <header class="cover">
+    <div class="glow"></div>
+    <div class="eyebrow">夜间都市 · 悬疑</div>
+    <h1>玻璃纸</h1>
+    <div class="sub">凌晨两点半</div>
+    <div class="rule"></div>
+    <div class="scroll-hint">向下 · 进入这条街</div>
+  </header>
+
+  <main>
+
+    <!-- 开场 -->
+    <section class="chapter">
+      <p class="lead reveal">凌晨两点半,这座城市只剩下两种光。</p>
+      <p class="reveal">一种是死的——招牌、红绿灯、便利店惨白的顶灯,它们亮着,只是因为没人记得去关。另一种是活的,从某扇还没熄的窗里漏出来,像谁忘了合上的眼睛,还在看。</p>
+      <p class="reveal">玻璃纸站在天桥正中央,把外套的领子又往上拉了一寸。</p>
+    </section>
+
+    <!-- 图01：天桥俯瞰 -->
+    <figure class="reveal">
+      <img src="assets/01.png" alt="玻璃纸站在天桥中央,俯瞰空荡的凌晨街道" loading="lazy">
+      <div class="veil"></div>
+      <figcaption>壹 · 天桥</figcaption>
+    </figure>
+
+    <section class="chapter">
+      <p class="reveal">她叫玻璃纸,不是化名。是父亲咽气前用最后一口气留给她的三个字,气声很轻,她贴着他耳朵才听清。这么多年她一直没弄明白,那到底是托付,还是诅咒。玻璃纸——透明、易皱、包得住别人,却包不住自己。今晚她格外像这个名字。整个人薄薄地贴在天桥栏杆上,风一过,就响。</p>
+      <p class="reveal">风里有股洗衣粉的味道。</p>
+      <p class="reveal">来源是桥下那家二十四小时自助洗衣店。橘黄的灯箱,六台滚筒一字排开,玻璃门后明晃晃的,干净得不像凌晨该有的样子。机器不睡觉,这很正常。不正常的是,店里一个人也没有,而最右边那台烘干机,正转着一件浅杏色的开衫。</p>
+      <p class="beat reveal">袖子被甩起来,摊开,又收拢。<br>摊开,收拢。</p>
+      <p class="reveal">像有人在滚筒里,慢慢举起手,又慢慢放下。</p>
+    </section>
+
+    <!-- 图02：洗衣机血袖口 -->
+    <figure class="reveal">
+      <img src="assets/02.png" alt="烘干机滚筒里转着浅杏色开衫,袖口洇着新鲜的暗红" loading="lazy">
+      <div class="veil"></div>
+      <figcaption>贰 · 第七圈</figcaption>
+    </figure>
+
+    <section class="chapter">
+      <p class="reveal">玻璃纸盯着它数圈。一圈,两圈……数到第七圈的时候,那件开衫的袖口转到正面,她看清了——袖子末端那一截暗红,不是印花。是渗进去的,边缘往四周洇,颜色还没干透,<em class="blood">新的</em>。</p>
+      <p class="reveal">她的手机在这一刻震了。</p>
+      <p class="reveal">陌生号码。一条短信,四个字:</p>
+      <span class="sms">你也看见了。</span>
+      <p class="reveal">玻璃纸没回。她下意识抬头,去找街上的摄像头。天桥这头一个,街角灯柱上一个,洗衣店门楣上一个。三个本该亮着红点的地方。</p>
+      <p class="beat reveal">此刻只有两个。</p>
+      <p class="reveal">街角那只,镜头正缓缓转过来,对准她站的位置。转得太慢,太刻意了,不像自动巡航,倒像后头有一只手,正一格一格地往她这边拨。</p>
+      <p class="reveal">凌晨的城市有一种诚实。白天它假装到处都有人照看你,到了这个点,它干脆把这层伪装也卸了——红点灭了就是灭了,镜头转向你就是转向你,没人会解释。</p>
+      <p class="reveal">她想报警。手指按到第三位,停住了。</p>
+      <p class="reveal">因为她忽然想起来。三天前那条没人转发的本地新闻:一个女孩,在城南这一带失踪,最后一次出现在监控里,穿着一件浅杏色的开衫,走进了一家还亮着灯的店。</p>
+      <p class="reveal">警方说"正在排查",然后就没有然后了。这座城市每天吞掉的人太多,多到连一条完整的新闻都喂不饱。</p>
+    </section>
+
+    <div class="sep reveal"><span>※</span></div>
+
+    <section class="chapter">
+      <p class="reveal">洗衣店的滚筒,停了。</p>
+      <p class="reveal">不是转完自己停的。是中途被人按停的——衣服还甩在半空,猛地垂下来,啪地贴在玻璃内壁上,袖口那截暗红,不偏不倚,正对着街道,正对着天桥,正对着她。</p>
+      <p class="reveal">店里依然没有人。</p>
+      <p class="reveal">但靠里那道通往后间的塑料门帘,刚动了一下。一道竖直的波纹,从上到下荡过去,又恢复平整。</p>
+      <p class="beat reveal">像被什么东西,穿了过去。</p>
+      <p class="reveal">手机第二次震动。</p>
+      <span class="sms">别下来。他知道你看了几圈。</span>
+      <p class="reveal">玻璃纸的呼吸顿了一拍。</p>
+      <p class="reveal">这条短信告诉她两件事。第一,发信的人和她一样,正躲在某个高处,俯瞰着这条街——否则不会知道她在看。第二,这个人比她更早进入这场游戏,清楚得多:他知道"看的圈数"是有意义的,知道下面那个东西在记数,记着谁看得太久、太认真。</p>
+      <p class="reveal">她缓缓往后退了半步。</p>
+      <p class="reveal">鞋底蹭过天桥地面,发出一点轻响。在死寂的凌晨里,这点声音被放大成一记枪栓。</p>
+      <p class="reveal">她低头,看自己的影子。便利店的灯从背后打过来,把她的影子拉得很长,顺着天桥一直伸到对面那头,黑色的、瘦削的一条。</p>
+      <p class="beat reveal">影子的尽头,多出来一双脚。</p>
+    </section>
+
+    <!-- 图03：回头望见人影与亮窗 -->
+    <figure class="reveal">
+      <img src="assets/03.png" alt="玻璃纸回头,天桥尽头立着模糊人影,远处写字楼一扇窗亮着暖光" loading="lazy">
+      <div class="veil"></div>
+      <figcaption>叁 · 还没熄的窗</figcaption>
+    </figure>
+
+    <section class="chapter">
+      <p class="reveal">不是她的。在她那条影子最远端,贴着另外两只鞋尖,鞋头朝着她,静静地停在那里。可天桥那一头,空无一人。栏杆、地砖、熄灭的路灯,什么都没有。</p>
+      <p class="reveal">只有那双脚,踩在她影子的脖颈上。</p>
+      <p class="reveal">玻璃纸没有回头。她在心里飞快地算:对面没有人,影子却有脚,说明制造这影子的东西,不在天桥上,而在更高的地方——某栋楼,某扇还亮着的窗,光从那里压下来,把"它"投射进了她的影子里。</p>
+      <p class="reveal">她抬起头。</p>
+      <p class="reveal">正对天桥的那栋写字楼,十七层,有一扇窗亮着暖黄的光。整面墙都是熄灭的,唯独那一格亮着。光里站着一个人形,逆着光,看不清脸,只看得见轮廓——肩膀很窄,手臂垂着,一动不动。手里似乎握着一部手机,屏幕的微光,在它脸的位置忽明忽暗。</p>
+      <p class="beat reveal">明,灭,明。</p>
+      <p class="reveal">和她口袋里手机震动的节奏,一模一样。</p>
+      <p class="reveal">第三条短信来了。她甚至没去看,因为她已经知道,那个高处的人,从一开始就不是在警告她。</p>
+      <p class="beat reveal">是在挑选。</p>
+      <p class="reveal">"你也看见了"——是在确认她进了局。"别下来"——是在拖住她,让她在原地停得够久。看了圈数,影子里的脚就能从她最远的那一端,一步,顺着这条被拉长的黑色,朝她走回来。</p>
+      <p class="reveal">她终于低头看了那条短信。</p>
+      <span class="sms">还差最后一圈。</span>
+      <p class="reveal">桥下,那台停住的烘干机,毫无征兆地,又开始转了。浅杏色的开衫被重新甩起来,袖子摊开,收拢。第一圈。</p>
+    </section>
+
+    <div class="sep reveal"><span>※</span></div>
+
+    <!-- 结尾 -->
+    <section class="chapter">
+      <p class="reveal">玻璃纸做了今晚唯一一个不假思索的决定——她闭上了眼睛。</p>
+      <p class="beat reveal">不看了。一圈都不给。</p>
+    </section>
+
+    <!-- 图04：闭眼结尾 -->
+    <figure class="reveal">
+      <img src="assets/04.png" alt="玻璃纸闭上眼睛,夜色与城市的光在她身后散开" loading="lazy">
+      <div class="veil"></div>
+      <figcaption>肆 · 闭眼</figcaption>
+    </figure>
+
+    <section class="chapter">
+      <p class="reveal">黑暗里,城市的两种光全部消失,只剩下声音:滚筒转动的嗡嗡声,风穿过栏杆的呜咽,以及,从天桥那一头,沿着她看不见的影子,极轻、极慢地,传来一声鞋底蹭地的响。</p>
+      <p class="reveal">很近。比她以为的近得多。</p>
+      <p class="reveal">口袋里,手机最后震了一下。</p>
+      <p class="reveal">她没有睁眼,也没有去看。她知道上面写着什么。</p>
+      <p class="beat reveal">这座城市在凌晨两点半,<br>从不缺一个看得太久的人,顶替上一个。</p>
+    </section>
+
+    <div class="end">
+      <div class="fin">— 全文完 —</div>
+      <div class="meta">玻璃纸 · 凌晨两点半</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // 阅读进度条
+  const bar = document.getElementById('progress');
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max*100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 滚动进场
+  const els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>io.observe(el));
+  }else{
+    els.forEach(el=>el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
